@@ -70,7 +70,7 @@ const uiStrings = {
     navGames: "Oyun", navTools: "Araçlar", navEducation: "Eğitim", navScience: "Bilim",
     footer: "Merakla geliştirildi. Paylaşmak için üretildi.",
     brandAria: "ALORAK — Ana sayfa", navAria: "Ana menü", languagesAria: "Dil seçimi",
-    githubAria: "ALORAK GitHub hesabı (yeni sekme)", closeDialog: "Pencereyi kapat",
+    githubAria: "ALORAK GitHub hesabı (yeni sekme)", youtubeAria: "ALORAK YouTube kanalı (yeni sekme)", closeDialog: "Pencereyi kapat",
     menuOpen: "Menüyü aç", menuClose: "Menüyü kapat",
     homeTitle: "ALORAK — Oyna, öğren, üret",
     metaDescription: "ALORAK: oyun, araçlar, eğitim ve bilim için açık ve merak dolu projeler.",
@@ -88,7 +88,7 @@ const uiStrings = {
     navGames: "Games", navTools: "Tools", navEducation: "Education", navScience: "Science",
     footer: "Made with curiosity. Built to be shared.",
     brandAria: "ALORAK — Home", navAria: "Main navigation", languagesAria: "Language",
-    githubAria: "ALORAK GitHub profile (opens in a new tab)", closeDialog: "Close dialog",
+    githubAria: "ALORAK GitHub profile (opens in a new tab)", youtubeAria: "ALORAK YouTube channel (opens in a new tab)", closeDialog: "Close dialog",
     menuOpen: "Open menu", menuClose: "Close menu",
     homeTitle: "ALORAK — Play, learn, create",
     metaDescription: "ALORAK: a curious and open collection of games, tools, education and science projects.",
@@ -505,7 +505,8 @@ function updateLanguageUi() {
   document.querySelector(".brand").setAttribute("aria-label", t("brandAria"));
   nav.setAttribute("aria-label", t("navAria"));
   document.querySelector(".language-switch").setAttribute("aria-label", t("languagesAria"));
-  document.querySelector(".site-footer a").setAttribute("aria-label", t("githubAria"));
+  document.querySelector('.site-footer a[href="https://github.com/alorak"]').setAttribute("aria-label", t("githubAria"));
+  document.querySelector('.site-footer a[href="https://www.youtube.com/@alorak"]').setAttribute("aria-label", t("youtubeAria"));
   document.getElementById("dialog-close").setAttribute("aria-label", t("closeDialog"));
   document.querySelector('meta[name="description"]').setAttribute("content", t("metaDescription"));
   document.querySelector('meta[property="og:title"]').setAttribute("content", t("homeTitle"));

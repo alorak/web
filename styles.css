@@ -191,6 +191,7 @@ main { flex: 1; }
   align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;
 }
 .footer-inner p { margin: 0; color: var(--muted); font-size: 14px; }
+.footer-links { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; }
 .footer-inner a { font-weight: 750; font-size: 14px; color: var(--navy); text-decoration: none; }
 .footer-inner a:hover { color: var(--blue); }
 .project-dialog {
