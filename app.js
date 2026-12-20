@@ -1,66 +1,12 @@
 
 "use strict";
 
+// Kategori başlıkları; uygulamaların kendisi apps.js içindeki listededir.
 const sections = {
-  oyun: {
-    title: "Oyunlar",
-    intro: "Dokun, dene, keşfet. Küçük adımlarla büyük beceriler geliştiren oyunlar.",
-    projects: [
-      ["brickids","brickids","Renkli blokları birleştirerek tarayıcıda özgürce 3B modeller kur.","3B YAPIM","brick","#eaf1ff","#4e7bc6"],
-      ["webtrain","WebTrain","Raylar döşe, trenleri çalıştır ve kendi küçük dünyanı kur.","DÜNYA KURMA","worldtrain","#e7f4ec","#38a583"],
-      ["sayicubuk","Sayı Çubukları","Renkli çubuklarla sayıları ve miktarları keşfet.","MATEMATİK","rods","#e4f2ff","#377bcc"],
-      ["sayma","Sayma","Nesneleri sayarak ilk sayı yolculuğuna çık.","3–5 YAŞ","count","#d5edff","#ba0918"],
-      ["sayitreni","Sayı Treni","Vagonları doğru sırayla dizerek sayıları öğren.","4–6 YAŞ","train","#e8f2ff","#ba0918"],
-      ["sayiyuvasi","Sayı Yuvası","Sayıları ve miktarları birbiriyle eşleştir.","4–6 YAŞ","nest","#eef6e8","#1da997"],
-      ["catchnumber","Sayı Yakala","Doğru sayıyı yakala; dikkatini ve hızını geliştir.","5–7 YAŞ","catch","#def8fa","#397fe1"],
-      ["blockCode","BlockCode","Blokları birleştirerek kodlama mantığını keşfet.","6–9 YAŞ","code","#f0e9fa","#8464d2"],
-      ["sayitahmin","Tahmin Oyunu","İpuçlarını izle, sayı doğrusunda hedefi bul.","5–7 YAŞ","guess","#fff0e5","#ea6b86"],
-      ["pingpong","Ping Pong","Topa vur, reflekslerini ve koordinasyonunu geliştir.","5–8 YAŞ","pingpong","#eaf2ff","#3971c6"],
-      ["karom","Karom","Taşları deliğe göndererek nişan ve strateji çalış.","6–9 YAŞ","carrom","#f6eee4","#916b4e"],
-      ["harffelegi","Harf Feleği","Harflerden kelimeler bul, kelime dağarcığını geliştir.","6–9 YAŞ","wordwheel","#f1ebfb","#8069bb"],
-      ["ciziyi","Çiziyi","Çizgileri takip ederek okuma ve yazmayı eğlenerek öğren.","4–6 YAŞ","tracing","#e7f4ff","#397cbd"],
-      ["renkeslestirme","Renk Eşleştirme","Aynı renkleri eşleştir, renkleri tanı ve dikkatini geliştir.","3–5 YAŞ","colorpairs","#eaf7ee","#2d9e75"],
-      ["erkenislemler","Erken İşlem","Basit toplama ve çıkarma ile matematiğe ilk adımı at.","5–7 YAŞ","operations","#fff2dc","#ba0918"],
-      ["yuzluktoplama","Yüzlük Toplama","Yüzlük tablo üzerinde toplama yaparak sayıları keşfet.","6–8 YAŞ","hundreds","#e7efff","#4c78c8"],
-      ["onatamamla","10'a Tamamla","Eksik sayıyı bul, toplamı 10'a tamamla.","5–8 YAŞ","make10","#eff8e6","#5b9a5d"]
-    ]
-  },
-  araclar: {
-    title: "Araçlar",
-    intro: "Bir fikri denemeyi, üretmeyi ve paylaşmayı kolaylaştıran küçük ama kullanışlı araçlar.",
-    projects: [
-      ["exs","Matematik Editörü","Denklemleri ve bilimsel notlarını düzenle.","ÜRETKENLİK","math","#e9eefe","#477dd5"],
-      ["mathnote","MathNote","Formüller yaz, anlık hesaplama yap ve fonksiyonları grafikle incele.","MATEMATİK","mathnote","#e9f1ff","#4c7bcf"],
-      ["marknote","MarkNote","Markdown, Mermaid ve LaTeX belgeleri oluştur ve önizle.","BELGELER","marknote","#f2edff","#886acc"],
-      ["pdf","PDF Araçları","PDF belgelerinle tek bir çalışma alanında ilgilen.","BELGE","pdf","#fff0e8","#ba0918"],
-      ["gereksinimler","Gereksinim ve İş Takibi","Gereksinimleri, görevleri ve ilerlemeyi tek yerde düzenle.","PROJE","requirements","#e8f7f1","#2d9c79"],
-      ["soylet","Söylet","Metinlerini tarayıcıda Türkçe sese dönüştür.","SES","audio","#e7f7f1","#1ca68c"],
-      ["texttocad","Text to CAD","Sözcüklerden üç boyutlu tasarım fikirleri üret.","3B TASARIM","cad","#e8f4fa","#427fc2"],
-      ["csvx","CSVX","Tablo verilerini incele ve rahatça düzenle.","VERİ","table","#f1ecfd","#8c67ce"]
-    ]
-  },
-  egitim: {
-    title: "Eğitim",
-    intro: "Merak etmeyi, soru sormayı ve öğrendikçe üretmeyi destekleyen deneyimler.",
-    projects: [
-      ["sayicubuk","Sayı Çubukları","Parçaları birleştirerek miktarları ve ilişkileri gör.","MATEMATİK","rods","#e4f2ff","#377bcc"],
-      ["ilkislemler","İlk İşlemler","Toplama ve çıkarmanın ilk adımlarını keşfet.","MATEMATİK","operations","#fff2dc","#ba0918"],
-      ["yazmapratik","Yazma Pratiği","Harfleri ve çizgileri eğlenceli alıştırmalarla öğren.","OKURYAZARLIK","writing","#fbeaf1","#d65f8c"],
-      ["erkenislemler","Erken İşlemler","Nesnelerle işlem kur, sonuca birlikte ulaş.","MATEMATİK","count","#e4f7ea","#36a77e"],
-      ["blockCode","Bloklarla Kodlama","Görsel bloklarla algoritmik düşünmeye başla.","KODLAMA","code","#efe8fb","#8264cc"]
-    ]
-  },
-  bilim: {
-    title: "Bilim",
-    intro: "Dalgaları, kristalleri, verileri ve fiziksel dünyayı etkileşimle keşfet.",
-    projects: [
-      ["kristalyapi","Kristal Yapı","Kristal örgüleri ve üç boyutlu atom düzenlerini incele.","KRİSTALOGRAFİ","crystal","#e6f0fb","#3a72ce"],
-      ["enerji","Enerji","Enerji kavramını ve korunum yasalarını etkileşimli fizik simülasyonlarıyla keşfet.","FİZİK","energy","#fff2d9","#ba0918"],
-      ["dalgalar","Dalgalar","Dalga hareketlerini görselleştirerek öğren.","FİZİK","wave","#e3f7f6","#18a6a2"],
-      ["xrdai","XRD AI","X-ışını kırınımını ve malzeme analizini keşfet.","MALZEME","diffraction","#eeeafb","#8669cb"],
-      ["frekansskala","Frekans Skalası","Frekans aralıklarını görsel olarak karşılaştır.","ELEKTROMANYETİZMA","frequency","#fff0e6","#ba0918"]
-    ]
-  }
+  oyun: { title: "Oyunlar", intro: "Dokun, dene, keşfet. Küçük adımlarla büyük beceriler geliştiren oyunlar.", projects: [] },
+  araclar: { title: "Araçlar", intro: "Bir fikri denemeyi, üretmeyi ve paylaşmayı kolaylaştıran küçük ama kullanışlı araçlar.", projects: [] },
+  egitim: { title: "Eğitim", intro: "Merak etmeyi, soru sormayı ve öğrendikçe üretmeyi destekleyen deneyimler.", projects: [] },
+  bilim: { title: "Bilim", intro: "Dalgaları, kristalleri, verileri ve fiziksel dünyayı etkileşimle keşfet.", projects: [] }
 };
 
 
@@ -104,65 +50,10 @@ const uiStrings = {
 };
 
 const enSections = {
-  oyun: {
-    title: "Games",
-    intro: "Play, try things out and discover. Games that build big skills through small steps.",
-    projects: {
-      brickids: ["brickids", "Build freely with colorful bricks in a 3D playground.", "3D BUILDING"],
-      webtrain: ["WebTrain", "Lay tracks, run trains and build your own tiny world.", "WORLD BUILDING"],
-      sayicubuk: ["Number Rods", "Connect colorful rods to explore numbers and quantities.", "MATHEMATICS"],
-      sayitreni: ["Number Train", "Arrange train cars in the right order and explore numbers.", "AGES 4–6"],
-      sayiyuvasi: ["Number Nest", "Match numbers with the quantities they represent.", "AGES 4–6"],
-      catchnumber: ["Catch the Number", "Catch the correct number and sharpen your focus and speed.", "AGES 5–7"],
-      sayma: ["Counting", "Count objects and take your first steps with numbers.", "AGES 3–5"],
-      blockCode: ["BlockCode", "Connect blocks and discover the basics of coding.", "AGES 6–9"],
-      sayitahmin: ["Number Guessing", "Follow the clues to find the target on a number line.", "AGES 5–7"],
-      pingpong: ["Ping Pong", "Hit the ball to develop reflexes and coordination.", "AGES 5–8"],
-      karom: ["Carrom", "Aim your pieces at the pockets and practice strategy.", "AGES 6–9"],
-      harffelegi: ["Word Wheel", "Find words from letters and build your vocabulary.", "AGES 6–9"],
-      ciziyi: ["Trace the Line", "Follow lines and enjoy early reading and writing practice.", "AGES 4–6"],
-      renkeslestirme: ["Color Matching", "Match colors and build focus and recognition.", "AGES 3–5"],
-      erkenislemler: ["Early Operations", "Take your first steps with addition and subtraction.", "AGES 5–7"],
-      yuzluktoplama: ["Hundreds Chart Addition", "Explore addition on a hundreds chart.", "AGES 6–8"],
-      onatamamla: ["Make Ten", "Find the missing number to make a total of ten.", "AGES 5–8"]
-    }
-  },
-  araclar: {
-    title: "Tools",
-    intro: "Small, practical tools that make it easier to experiment, create and share ideas.",
-    projects: {
-      exs: ["Math Editor", "Edit equations and organize your scientific notes.", "PRODUCTIVITY"],
-      mathnote: ["MathNote", "Write formulas, evaluate expressions instantly and explore function plots.", "MATHEMATICS"],
-      marknote: ["MarkNote", "Create and preview Markdown, Mermaid and LaTeX documents.", "DOCUMENTS"],
-      gereksinimler: ["Requirements & Task Tracker", "Organize requirements, tasks and progress in one place.", "PROJECTS"],
-      soylet: ["Söylet", "Turn text into Turkish speech directly in your browser.", "AUDIO"],
-      pdf: ["PDF Tools", "Work with your PDF documents in one place.", "DOCUMENTS"],
-      texttocad: ["Text to CAD", "Turn words into ideas for three-dimensional designs.", "3D DESIGN"],
-      csvx: ["CSVX", "Explore and easily edit tabular data.", "DATA"]
-    }
-  },
-  egitim: {
-    title: "Education",
-    intro: "Experiences that encourage curiosity, questions and hands-on learning.",
-    projects: {
-      sayicubuk: ["Number Rods", "Combine rods to explore quantities and relationships.", "MATHEMATICS"],
-      ilkislemler: ["First Operations", "Explore the first steps of addition and subtraction.", "MATHEMATICS"],
-      yazmapratik: ["Writing Practice", "Learn letters and strokes through playful exercises.", "LITERACY"],
-      erkenislemler: ["Early Operations", "Use objects to build and solve simple operations.", "MATHEMATICS"],
-      blockCode: ["Coding with Blocks", "Start thinking algorithmically with visual blocks.", "CODING"]
-    }
-  },
-  bilim: {
-    title: "Science",
-    intro: "Explore waves, crystals, data and the physical world through interaction.",
-    projects: {
-      kristalyapi: ["Crystal Structure", "Examine crystal lattices and 3D atomic arrangements.", "CRYSTALLOGRAPHY"],
-      enerji: ["Energy", "Explore energy and conservation laws through interactive physics simulations.", "PHYSICS"],
-      xrdai: ["XRD AI", "Explore X-ray diffraction and materials analysis.", "MATERIALS"],
-      dalgalar: ["Waves", "Learn by visualizing wave motion.", "PHYSICS"],
-      frekansskala: ["Frequency Scale", "Compare frequency ranges visually.", "ELECTROMAGNETISM"]
-    }
-  }
+  oyun: { title: "Games", intro: "Play, try things out and discover. Games that build big skills through small steps.", projects: {} },
+  araclar: { title: "Tools", intro: "Small, practical tools that make it easier to experiment, create and share ideas.", projects: {} },
+  egitim: { title: "Education", intro: "Experiences that encourage curiosity, questions and hands-on learning.", projects: {} },
+  bilim: { title: "Science", intro: "Explore waves, crystals, data and the physical world through interaction.", projects: {} }
 };
 
 let language = "en";
@@ -189,42 +80,24 @@ function localizedSection(route) {
   };
 }
 
-const unpublishedGameRepos = new Set(["karom", "harffelegi", "ciziyi", "renkeslestirme"]);
-
-const liveAppUrls = {
-  "oyun:pingpong": "https://alorak.github.io/pingpong/",
-  "oyun:erkenislemler": "https://alorak.github.io/erkenislemler/",
-  "oyun:yuzluktoplama": "https://alorak.github.io/yuzluktoplama/",
-  "oyun:onatamamla": "https://alorak.github.io/onatamamla/",
-  "oyun:brickids": "https://alorak.github.io/brickids/",
-  "oyun:webtrain": "https://alorak.github.io/webtrain/",
-  "oyun:sayicubuk": "https://alorak.github.io/sayicubuk/",
-  "oyun:sayma": "https://alorak.github.io/sayma/",
-  "bilim:kristalyapi": "https://alorak.github.io/kristalyapi/",
-  "bilim:enerji": "https://alorak.github.io/enerji/",
-  "bilim:dalgalar": "https://alorak.github.io/dalgalar/",
-  "araclar:exs": "https://alorak.github.io/exs/",
-  "araclar:mathnote": "https://alorak.github.io/mathnote/",
-  "araclar:marknote": "https://marknote.alorak.com/",
-  "araclar:pdf": "https://alorak.github.io/pdf/",
-  "araclar:gereksinimler": "https://alorak.github.io/gereksinimler/"
-};
-
 const projectIndex = new Map();
-for (const [route, section] of Object.entries(sections)) {
-  section.projects = section.projects.map(([repo,title,description,badge,art,bg,tag]) => {
-    const key = route + ":" + repo;
-    const isUnpublished = route === "oyun" && unpublishedGameRepos.has(repo);
-    const project = {
-      key, repo, title, description, badge, art, bg, tag,
-      category: section.title,
-      url: isUnpublished ? null : (liveAppUrls[key] || "https://github.com/alorak/" + repo),
-      isUnpublished,
-      isLiveApp: Boolean(liveAppUrls[key])
-    };
-    projectIndex.set(project.key, project);
-    return project;
-  });
+for (const app of apps) {
+  const route = app.category;
+  const section = sections[route];
+  if (!section) continue;
+  const [title, description, badge] = app.tr;
+  const key = route + ":" + app.repo;
+  const isUnpublished = Boolean(app.unpublished);
+  const project = {
+    key, repo: app.repo, title, description, badge, art: app.art, bg: app.bg, tag: app.tag,
+    category: section.title,
+    url: isUnpublished ? null : (app.url || "https://github.com/alorak/" + app.repo),
+    isUnpublished,
+    isLiveApp: !isUnpublished && Boolean(app.url)
+  };
+  section.projects.push(project);
+  enSections[route].projects[app.repo] = app.en;
+  projectIndex.set(key, project);
 }
 
 const main = document.getElementById("main");
@@ -434,6 +307,80 @@ function graphic(kind) {
         const h=22+115*Math.abs(Math.sin(n*.54));
         return box(43+n*17,182-h,11,h,["#4585ce","#2cb8ac","#e6b65d","#ec7769"][Math.floor(n/5)%4],5);
       }).join("") + `<path d="M35 190H367" stroke="#5c6d84" stroke-width="4" stroke-linecap="round"/>`;
+      break;
+    case "blocks":
+      draw = [[150,140],[200,140],[250,140],[175,100],[225,100],[200,60]]
+        .map(([x,y],i)=>box(x-24,y-20,48,40,["#f08a5d","#e3714a","#f5a073","#4e7bc6","#3d6bb3","#ba0918"][i],7)).join("") +
+        label(318,92,"?",44,"#d9653b");
+      break;
+    case "ball3d":
+      draw = `<polygon points="40,170 200,120 360,170 200,214" fill="#cfe2f7" stroke="#8fb2dc" stroke-width="3"/>` +
+        `<path d="M92 150Q160 70 238 118" fill="none" stroke="#3d74c4" stroke-width="9" stroke-linecap="round"/>` +
+        dot(290,150,22,"#9fd3a8","#4f9c62",3) + dot(238,96,18,"#ffb648","#d98a1f",3) +
+        `<path d="M232 88a10 10 0 0 1 12 0" stroke="white" stroke-width="3" fill="none"/>`;
+      break;
+    case "chart":
+      draw = box(58,26,284,174,"#fff",16) +
+        `<path d="M92 170V52M84 162h228" stroke="#c8d4e0" stroke-width="4" stroke-linecap="round"/>` +
+        [[110,120],[150,92],[190,104],[230,70],[270,82]].map(([x,y])=>box(x,y,26,162-y,"#dbe7f3",5)).join("") +
+        `<path d="M123 112 163 84 203 96 243 62 283 74" fill="none" stroke="#2f9a6e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>` +
+        [[123,112],[163,84],[203,96],[243,62],[283,74]].map(([x,y])=>dot(x,y,6,"#2f9a6e")).join("");
+      break;
+    case "cart":
+      draw = `<path d="M70 58h38l26 96h146l26-74H124" fill="none" stroke="#c9811f" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>` +
+        box(146,92,40,40,"#ef8f68",7) + box(194,82,40,50,"#5c98d4",7) + box(242,98,30,34,"#66b59c",7) +
+        dot(158,180,15,"#3c4f66") + dot(262,180,15,"#3c4f66");
+      break;
+    case "bluetooth":
+      draw = dot(200,112,78,"#fff","#b9cff0",5) +
+        `<path d="m168 80 64 62-32 30V52l32 30-64 62" fill="none" stroke="#3b74c9" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>` +
+        `<path d="M296 80q18 32 0 64M318 64q30 48 0 96" fill="none" stroke="#8fb2e4" stroke-width="6" stroke-linecap="round"/>`;
+      break;
+    case "gear": {
+      const teeth = (cx,cy,r,n,c) => Array.from({length:n},(_,i)=>{
+        const a = i*2*Math.PI/n;
+        return box(cx+Math.cos(a)*r-8,cy+Math.sin(a)*r-8,16,16,c,3);
+      }).join("") + dot(cx,cy,r,c) + dot(cx,cy,r*0.35,"#f3f0e8");
+      draw = teeth(160,112,58,12,"#8a6d3b") + teeth(262,96,36,8,"#ba0918");
+      break;
+    }
+    case "piano":
+      draw = box(50,52,300,130,"#fff",12) +
+        Array.from({length:10},(_,i)=>`<path d="M${80+i*30} 52v130" stroke="#c9c2dc" stroke-width="3"/>`).join("") +
+        [0,1,3,4,5,7,8].map(i=>box(68+i*30,52,22,78,"#3e3560",4)).join("") +
+        `<path d="M352 10v32M352 10q12 4 16 16" fill="none" stroke="#7b62c4" stroke-width="5" stroke-linecap="round"/>` +
+        dot(345,42,9,"#7b62c4");
+      break;
+    case "search":
+      draw = box(54,30,210,162,"#fff",16) +
+        [70,96,122,148].map((y,i)=>box(78,y,150-i*22,10,"#cfe0ea",5)).join("") +
+        `<circle cx="258" cy="120" r="48" fill="#e8f3f8" stroke="#2f7fa8" stroke-width="10"/>` +
+        `<path d="m292 154 40 40" stroke="#2f7fa8" stroke-width="14" stroke-linecap="round"/>`;
+      break;
+    case "shapes":
+      draw = `<polygon points="110,170 160,70 210,170" fill="#5c98d4"/>` +
+        box(220,96,74,74,"#ba0918",6) +
+        `<circle cx="318" cy="60" r="28" fill="#f2c269"/>` +
+        `<path d="M70 190h270" stroke="#8fb2dc" stroke-width="4" stroke-linecap="round"/>` +
+        `<path d="M220 170 294 96" stroke="white" stroke-width="4" stroke-dasharray="6 6"/>` +
+        label(246,128,"√2",20,"white");
+      break;
+    case "logic":
+      draw = box(50,40,300,146,"#fff",16) +
+        `<path d="M168 70h34a43 43 0 0 1 0 86h-34Z" fill="#f6c27a" stroke="#d07a1c" stroke-width="5"/>` +
+        `<path d="M86 90h82M86 136h82M245 113h40" stroke="#6b7c93" stroke-width="5" stroke-linecap="round"/>` +
+        dot(86,90,10,"#66b59c") + dot(86,136,10,"#66b59c") + dot(298,113,18,"#ffd45c","#d0a02a",4) +
+        label(196,121,"AND",16,"#7a4a10");
+      break;
+    case "atom":
+      draw = [0,60,120].map(r=>`<ellipse cx="200" cy="112" rx="96" ry="34" fill="none" stroke="#2c86b8" stroke-width="5" transform="rotate(${r} 200 112)"/>`).join("") +
+        dot(200,112,20,"#ba0918") + dot(296,112,9,"#2c86b8") + dot(152,29,9,"#2c86b8") + dot(152,195,9,"#2c86b8");
+      break;
+    case "chip":
+      draw = Array.from({length:6},(_,i)=>
+          `<path d="M${135+i*26} 36v24M${135+i*26} 164v24M104 ${65+i*19}h24M272 ${65+i*19}h24" stroke="#9aaabb" stroke-width="5" stroke-linecap="round"/>`).join("") +
+        box(128,58,144,108,"#4a6683",12) +
+        Array.from({length:3},(_,r)=>Array.from({length:4},(_,c)=>dot(160+c*27,86+r*26,6,(r+c)%2?"#ffb648":"#9fd3f0")).join("")).join("");
       break;
     default:
       draw = dot(200,110,73,"#83b4df") + label(200,120,"ALORAK",23,"white");
