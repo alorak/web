@@ -24,7 +24,7 @@ const uiStrings = {
     heroCuriosity: "Merak et.", heroPlay: "Oyna,", heroLearn: "öğren,", heroCreate: "üret.",
     heroArtAlt: "Lacivert, mavi ve bordo renkli geometrik bloklardan oluşan yaratıcı bir kompozisyon.",
     footnote: "Her proje küçük bir merakla başlar.",
-    details: "Detay", detailsAria: "detayları gör",
+    detailsAria: "detayları gör",
     viewGithub: "GitHub'da incele", externalNote: "Proje yeni sekmede açılır.",
     openApp: "Uygulamayı aç", appExternalNote: "Uygulama yeni sekmede açılır.",
     comingSoon: "Bu oyun henüz yayınlanmadı. Bağlantısı hazır olduğunda burada açılabilecek.",
@@ -44,7 +44,7 @@ const uiStrings = {
     heroCuriosity: "Stay curious.", heroPlay: "Play,", heroLearn: "learn,", heroCreate: "create.",
     heroArtAlt: "A playful composition of navy, blue and crimson geometric building blocks.",
     footnote: "Every project begins with a little curiosity.",
-    details: "Details", detailsAria: "view details",
+    detailsAria: "view details",
     viewGithub: "View on GitHub", externalNote: "The project opens in a new tab.",
     openApp: "Open app", appExternalNote: "The app opens in a new tab.",
     comingSoon: "This game has not been published yet. It will open here once a link is available.",
@@ -434,15 +434,7 @@ function projectCard(item) {
     </div>
     <div class="project-info">
       <h2>${item.title}</h2>
-      <p>${item.description}</p>
-      <div class="card-bottom">
-        <span class="card-tag" style="--tag-color:${item.tag}">${item.badge}</span>
-        <span class="card-more">${t("details")}
-          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-            <path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </span>
-      </div>
+      <p title="${escapeAttr(item.description)}">${item.description}</p>
     </div>
   </button>`;
 }
