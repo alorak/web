@@ -3,10 +3,10 @@
 
 // Kategori başlıkları; uygulamaların kendisi apps.js içindeki listededir.
 const sections = {
-  oyun: { title: "Oyunlar", intro: "Dokun, dene, keşfet. Küçük adımlarla büyük beceriler geliştiren oyunlar.", projects: [] },
-  araclar: { title: "Araçlar", intro: "Bir fikri denemeyi, üretmeyi ve paylaşmayı kolaylaştıran küçük ama kullanışlı araçlar.", projects: [] },
-  egitim: { title: "Eğitim", intro: "Merak etmeyi, soru sormayı ve öğrendikçe üretmeyi destekleyen deneyimler.", projects: [] },
-  bilim: { title: "Bilim", intro: "Dalgaları, kristalleri, verileri ve fiziksel dünyayı etkileşimle keşfet.", projects: [] }
+  oyun: { title: "Oyunlar", projects: [] },
+  araclar: { title: "Araçlar", projects: [] },
+  egitim: { title: "Eğitim", projects: [] },
+  bilim: { title: "Bilim", projects: [] }
 };
 
 
@@ -54,10 +54,10 @@ const uiStrings = {
 };
 
 const enSections = {
-  oyun: { title: "Games", intro: "Play, try things out and discover. Games that build big skills through small steps.", projects: {} },
-  araclar: { title: "Tools", intro: "Small, practical tools that make it easier to experiment, create and share ideas.", projects: {} },
-  egitim: { title: "Education", intro: "Experiences that encourage curiosity, questions and hands-on learning.", projects: {} },
-  bilim: { title: "Science", intro: "Explore waves, crystals, data and the physical world through interaction.", projects: {} }
+  oyun: { title: "Games", projects: {} },
+  araclar: { title: "Tools", projects: {} },
+  egitim: { title: "Education", projects: {} },
+  bilim: { title: "Science", projects: {} }
 };
 
 let language = "en";
@@ -465,7 +465,7 @@ function cataloguePage(route) {
   return `<section class="catalogue-backdrop" aria-labelledby="page-title">
     <div class="catalogue-panel">
       <div class="catalogue-heading">
-        <div><h1 id="page-title">${section.title}</h1><p>${section.intro}</p></div>
+        <h1 id="page-title">${section.title}</h1>
         <div class="catalogue-search" role="search">
           <label class="search-field">
             <span class="visually-hidden">${t("searchLabel")}</span>
