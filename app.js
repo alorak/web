@@ -429,8 +429,7 @@ function applySearch() {
 
 function projectCard(item) {
   return `<button class="project-card" type="button" data-project="${item.key}" data-search="${escapeAttr(searchText(item))}" aria-label="${item.title} — ${t("detailsAria")}">
-    <div class="thumb${item.image ? " has-shot" : ""}" style="--thumb-bg:${item.bg}">
-      <span class="thumb-label">ALORAK / ${item.category}</span>${cover(item)}
+    <div class="thumb${item.image ? " has-shot" : ""}" style="--thumb-bg:${item.bg}">${cover(item)}
     </div>
     <div class="project-info">
       <h2>${item.title}</h2>
