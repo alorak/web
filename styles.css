@@ -161,8 +161,15 @@ main { flex: 1; }
   right: -18%; top: -65%;
 }
 .thumb svg { display: block; width: 89%; height: 90%; position: relative; overflow: visible; }
+.thumb.has-shot { place-items: end center; }
+.thumb-shot {
+  display: block; position: relative; width: 84%; height: auto; aspect-ratio: 800 / 440;
+  object-fit: cover; object-position: top; border-radius: 12px 12px 0 0;
+  border: 1px solid rgba(20, 40, 70, .1); border-bottom: 0;
+  box-shadow: 0 10px 30px rgba(20, 40, 70, .18); background: #fff;
+}
 .thumb-label {
-  position: absolute; top: 18px; left: 18px;
+  position: absolute; top: 18px; left: 18px; z-index: 2;
   font-size: 11px; letter-spacing: .09em; font-weight: 850;
   background: rgba(255,255,255,.82); border: 1px solid rgba(255,255,255,.5);
   color: var(--navy); border-radius: 999px; padding: 7px 11px;
@@ -208,6 +215,8 @@ main { flex: 1; }
 }
 .dialog-art { height: 215px; display: grid; place-items: center; background: var(--thumb-bg, #eaf1fb); }
 .dialog-art svg { width: 83%; height: 88%; }
+.dialog-art.has-shot { place-items: end center; padding-top: 22px; box-sizing: border-box; overflow: hidden; }
+.dialog-art .thumb-shot { width: auto; height: 193px; max-width: 88%; }
 .dialog-copy { padding: 24px clamp(22px, 3vw, 36px) 28px; }
 .dialog-category { font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--blue); font-size: 12px; }
 .dialog-copy h2 { margin: 12px 0 10px; font-size: clamp(28px, 3.7vw, 38px); letter-spacing: -.06em; line-height: 1.1; }

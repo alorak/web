@@ -89,7 +89,7 @@ for (const app of apps) {
   const key = route + ":" + app.repo;
   const isUnpublished = Boolean(app.unpublished);
   const project = {
-    key, repo: app.repo, title, description, badge, art: app.art, bg: app.bg, tag: app.tag,
+    key, repo: app.repo, title, description, badge, art: app.art, image: app.image || null, bg: app.bg, tag: app.tag,
     category: section.title,
     url: isUnpublished ? null : (app.url || "https://github.com/alorak/" + app.repo),
     isUnpublished,
@@ -388,10 +388,15 @@ function graphic(kind) {
   return `<svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">${draw}</svg>`;
 }
 
+function cover(item, eager) {
+  if (!item.image) return graphic(item.art);
+  return `<img class="thumb-shot" src="${item.image}" width="800" height="440" alt="" decoding="async"${eager ? "" : ' loading="lazy"'}>`;
+}
+
 function projectCard(item) {
   return `<button class="project-card" type="button" data-project="${item.key}" aria-label="${item.title} — ${t("detailsAria")}">
-    <div class="thumb" style="--thumb-bg:${item.bg}">
-      <span class="thumb-label">ALORAK / ${item.category}</span>${graphic(item.art)}
+    <div class="thumb${item.image ? " has-shot" : ""}" style="--thumb-bg:${item.bg}">
+      <span class="thumb-label">ALORAK / ${item.category}</span>${cover(item)}
     </div>
     <div class="project-info">
       <h2>${item.title}</h2>
@@ -478,7 +483,7 @@ function openProject(key) {
   const original = projectIndex.get(key);
   if (!original) return;
   const item = localizedProject(original);
-  dialogContent.innerHTML = `<div class="dialog-art" style="--thumb-bg:${item.bg}">${graphic(item.art)}</div>
+  dialogContent.innerHTML = `<div class="dialog-art${item.image ? " has-shot" : ""}" style="--thumb-bg:${item.bg}">${cover(item, true)}</div>
     <div class="dialog-copy">
       <span class="dialog-category">${item.category} / ${item.badge}</span>
       <h2 id="dialog-title">${item.title}</h2>
