@@ -11,7 +11,7 @@
 //   tr / en: [başlık, kısa açıklama, etiket]
 const apps = [
   // Oyun
-  { category: "oyun", repo: "brickids", url: "https://alorak.github.io/brickids/", art: "brick", bg: "#eaf1ff", tag: "#4e7bc6",
+  { category: "oyun", repo: "brickids", image: "./sources/apps/brickids.jpg", url: "https://alorak.github.io/brickids/", art: "brick", bg: "#eaf1ff", tag: "#4e7bc6",
     tr: ["brickids","Renkli blokları birleştirerek tarayıcıda özgürce 3B modeller kur.","3B YAPIM"],
     en: ["brickids","Build freely with colorful bricks in a 3D playground.","3D BUILDING"] },
   { category: "oyun", repo: "webtrain", url: "https://alorak.github.io/webtrain/", image: "./sources/apps/webtrain.jpg", art: "worldtrain", bg: "#e7f4ec", tag: "#38a583",
