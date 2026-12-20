@@ -27,7 +27,9 @@ const uiStrings = {
     details: "Detay", detailsAria: "detayları gör",
     viewGithub: "GitHub'da incele", externalNote: "Proje yeni sekmede açılır.",
     openApp: "Uygulamayı aç", appExternalNote: "Uygulama yeni sekmede açılır.",
-    comingSoon: "Bu oyun henüz yayınlanmadı. Bağlantısı hazır olduğunda burada açılabilecek."
+    comingSoon: "Bu oyun henüz yayınlanmadı. Bağlantısı hazır olduğunda burada açılabilecek.",
+    searchLabel: "Bu kategoride ara", searchPlaceholder: "Uygulama ara…", searchClear: "Aramayı temizle",
+    noResults: "Aramana uyan uygulama yok.", resultCount: n => `${n} uygulama`
   },
   en: {
     skip: "Skip to content",
@@ -45,7 +47,9 @@ const uiStrings = {
     details: "Details", detailsAria: "view details",
     viewGithub: "View on GitHub", externalNote: "The project opens in a new tab.",
     openApp: "Open app", appExternalNote: "The app opens in a new tab.",
-    comingSoon: "This game has not been published yet. It will open here once a link is available."
+    comingSoon: "This game has not been published yet. It will open here once a link is available.",
+    searchLabel: "Search this category", searchPlaceholder: "Search apps…", searchClear: "Clear search",
+    noResults: "No apps match your search.", resultCount: n => `${n} ${n === 1 ? "app" : "apps"}`
   }
 };
 
@@ -393,8 +397,38 @@ function cover(item, eager) {
   return `<img class="thumb-shot" src="${item.image}" width="800" height="440" alt="" decoding="async"${eager ? "" : ' loading="lazy"'}>`;
 }
 
+let searchQuery = "";
+let searchRoute = "";
+function foldText(text) {
+  return String(text).toLocaleLowerCase("tr")
+    .replace(/ı/g, "i").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+}
+function searchText(item) {
+  return foldText([item.title, item.description, item.badge, item.repo].join(" "));
+}
+function escapeAttr(text) {
+  return String(text).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+}
+function applySearch() {
+  const grid = main.querySelector(".project-grid");
+  if (!grid) return;
+  const terms = foldText(searchQuery).split(/\s+/).filter(Boolean);
+  let shown = 0;
+  grid.querySelectorAll("[data-search]").forEach(card => {
+    const match = terms.every(term => card.dataset.search.includes(term));
+    card.hidden = !match;
+    if (match) shown++;
+  });
+  const empty = main.querySelector(".search-empty");
+  if (empty) empty.hidden = shown !== 0;
+  const status = main.querySelector(".search-status");
+  if (status) status.textContent = terms.length ? (shown ? t("resultCount")(shown) : t("noResults")) : "";
+  const clear = main.querySelector(".search-clear");
+  if (clear) clear.hidden = !searchQuery;
+}
+
 function projectCard(item) {
-  return `<button class="project-card" type="button" data-project="${item.key}" aria-label="${item.title} — ${t("detailsAria")}">
+  return `<button class="project-card" type="button" data-project="${item.key}" data-search="${escapeAttr(searchText(item))}" aria-label="${item.title} — ${t("detailsAria")}">
     <div class="thumb${item.image ? " has-shot" : ""}" style="--thumb-bg:${item.bg}">
       <span class="thumb-label">ALORAK / ${item.category}</span>${cover(item)}
     </div>
@@ -432,8 +466,20 @@ function cataloguePage(route) {
     <div class="catalogue-panel">
       <div class="catalogue-heading">
         <div><h1 id="page-title">${section.title}</h1><p>${section.intro}</p></div>
+        <div class="catalogue-search" role="search">
+          <label class="search-field">
+            <span class="visually-hidden">${t("searchLabel")}</span>
+            <svg class="search-icon" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="2"/><path d="m14 14 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <input class="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="${t("searchPlaceholder")}" value="${escapeAttr(searchQuery)}">
+          </label>
+          <button class="search-clear" type="button" aria-label="${t("searchClear")}" hidden>×</button>
+          <span class="search-status visually-hidden" role="status" aria-live="polite"></span>
+        </div>
       </div>
       <div class="project-grid">${section.projects.map(projectCard).join("")}</div>
+      <p class="search-empty" hidden>${t("noResults")}</p>
     </div>
   </section>`;
 }
@@ -470,12 +516,14 @@ function updateLanguageUi() {
 function render() {
   updateLanguageUi();
   const route = activeRoute();
+  if (route !== searchRoute) { searchQuery = ""; searchRoute = route; }
   main.innerHTML = route === "home" ? homePage() : cataloguePage(route);
   document.title = route === "home" ? t("homeTitle") : localizedSection(route).title + " — ALORAK";
   nav.querySelectorAll("a").forEach(link => {
     if (link.dataset.route === route) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   });
+  applySearch();
   closeMenu();
 }
 
@@ -510,6 +558,27 @@ document.addEventListener("click", event => {
 main.addEventListener("click", event => {
   const card = event.target.closest("[data-project]");
   if (card) openProject(card.dataset.project);
+});
+main.addEventListener("input", event => {
+  if (!event.target.matches(".search-input")) return;
+  searchQuery = event.target.value;
+  applySearch();
+});
+main.addEventListener("keydown", event => {
+  if (event.key === "Escape" && event.target.matches(".search-input") && event.target.value) {
+    event.preventDefault();
+    event.target.value = "";
+    searchQuery = "";
+    applySearch();
+  }
+});
+main.addEventListener("click", event => {
+  if (!event.target.closest(".search-clear")) return;
+  const input = main.querySelector(".search-input");
+  input.value = "";
+  searchQuery = "";
+  applySearch();
+  input.focus();
 });
 document.getElementById("dialog-close").addEventListener("click", () => dialog.close());
 dialog.addEventListener("click", event => {
