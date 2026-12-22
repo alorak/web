@@ -112,7 +112,7 @@ const apps = [
   { category: "egitim", repo: "sayicubuk", url: "https://alorak.github.io/sayicubuk/", image: "./sources/apps/sayicubuk.jpg", art: "rods", bg: "#e4f2ff", tag: "#377bcc",
     tr: ["Sayı Çubukları","Parçaları birleştirerek miktarları ve ilişkileri gör.","MATEMATİK"],
     en: ["Number Rods","Combine rods to explore quantities and relationships.","MATHEMATICS"] },
-  { category: "egitim", repo: "ilkislemler", image: "./sources/apps/ilkislemler.jpg", art: "operations", bg: "#fff2dc", tag: "#ba0918",
+  { category: "egitim", repo: "ilkislemler", url: "https://alorak.github.io/ilkislemler/", image: "./sources/apps/ilkislemler.jpg", art: "operations", bg: "#fff2dc", tag: "#ba0918",
     tr: ["İlk İşlemler","Toplama ve çıkarmanın ilk adımlarını keşfet.","MATEMATİK"],
     en: ["First Operations","Explore the first steps of addition and subtraction.","MATHEMATICS"] },
   { category: "egitim", repo: "erkenislemler", url: "https://alorak.github.io/erkenislemler/", image: "./sources/apps/erkenislemler.jpg", art: "count", bg: "#e4f7ea", tag: "#36a77e",
