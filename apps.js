@@ -6,6 +6,7 @@
 //   repo: github.com/alorak altındaki depo adı
 //   url: canlı uygulama adresi (GitHub Pages ya da özel alan adı); yoksa kart GitHub deposuna gider
 //   unpublished: true ise kart bağlantı yerine "Yakında" notu gösterir
+//   desktop: web uygulaması değilse kurulduğu sistemler (ör. "macOS, Windows, Linux"); kart "Masaüstü uygulaması" etiketi alır, detay GitHub'a gider
 //   image: kart kapağı için uygulamanın ekran görüntüsü (yoksa art çizimi kullanılır)
 //   art: app.js içindeki graphic() çizimlerinden biri; bg: kapak zemini; tag: etiket rengi
 //   tr / en: [başlık, kısa açıklama, etiket]
@@ -69,9 +70,15 @@ const apps = [
   { category: "araclar", repo: "pdf", url: "https://alorak.github.io/pdf/", image: "./sources/apps/pdf.jpg", art: "pdf", bg: "#fff0e8", tag: "#ba0918",
     tr: ["PDF Araçları","PDF belgelerinle tek bir çalışma alanında ilgilen.","BELGE"],
     en: ["PDF Tools","Work with your PDF documents in one place.","DOCUMENTS"] },
-  { category: "araclar", repo: "alpdf", image: "./sources/apps/alpdf.jpg", art: "pdf", bg: "#e8effd", tag: "#3b63d9",
+  { category: "araclar", repo: "alpdf", desktop: "macOS, Linux, Windows", image: "./sources/apps/alpdf.jpg", art: "pdf", bg: "#e8effd", tag: "#3b63d9",
     tr: ["alpdf","macOS, Linux ve Windows için hızlı, sade ve yerel PDF okuyucu.","MASAÜSTÜ"],
     en: ["alpdf","A fast, simple and local PDF reader for macOS, Linux and Windows.","DESKTOP"] },
+  { category: "araclar", repo: "alwrite", desktop: "macOS, Windows, Linux", image: "./sources/apps/alwrite.jpg", art: "writing", bg: "#e9effd", tag: "#2f5fd8",
+    tr: ["alwrite","DOCX, DOC ve ODT belgelerini Office kurmadan aç ve düzenle.","MASAÜSTÜ"],
+    en: ["alwrite","Open and edit DOCX, DOC and ODT documents without Office.","DESKTOP"] },
+  { category: "araclar", repo: "alview", desktop: "macOS", image: "./sources/apps/alview.jpg", art: "shapes", bg: "#e8f5ef", tag: "#2b8f6a",
+    tr: ["alview","Yıldız ve renkli etiketlerle hızlı, sade resim görüntüleyici.","MASAÜSTÜ"],
+    en: ["alview","A fast, simple picture viewer with stars and coloured labels.","DESKTOP"] },
   { category: "araclar", repo: "mhtviewer", url: "https://alorak.github.io/mhtviewer/", image: "./sources/apps/mhtviewer.jpg", art: "pdf", bg: "#e6f7ee", tag: "#2b9a66",
     tr: ["MHT Görüntüleyici","MHT ve MHTML dosyalarını tarayıcıda aç, PDF veya PowerPoint'e çevir.","BELGE"],
     en: ["MHT Viewer","Open MHT and MHTML files in your browser and convert them to PDF or PowerPoint.","DOCUMENTS"] },

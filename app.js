@@ -27,6 +27,8 @@ const uiStrings = {
     detailsAria: "detayları gör",
     viewGithub: "GitHub'da incele", externalNote: "Proje yeni sekmede açılır.",
     openApp: "Uygulamayı aç", appExternalNote: "Uygulama yeni sekmede açılır.",
+    desktopBadge: "Masaüstü uygulaması", getDesktop: "GitHub'dan indir",
+    desktopNote: p => `Web uygulaması değil: ${p} için bilgisayara kurulan masaüstü uygulaması.`,
     comingSoon: "Bu oyun henüz yayınlanmadı. Bağlantısı hazır olduğunda burada açılabilecek.",
     searchLabel: "Bu kategoride ara", searchPlaceholder: "Uygulama ara…", searchClear: "Aramayı temizle",
     noResults: "Aramana uyan uygulama yok.", resultCount: n => `${n} uygulama`
@@ -47,6 +49,8 @@ const uiStrings = {
     detailsAria: "view details",
     viewGithub: "View on GitHub", externalNote: "The project opens in a new tab.",
     openApp: "Open app", appExternalNote: "The app opens in a new tab.",
+    desktopBadge: "Desktop app", getDesktop: "Download from GitHub",
+    desktopNote: p => `Not a web app: a desktop app you install on ${p}.`,
     comingSoon: "This game has not been published yet. It will open here once a link is available.",
     searchLabel: "Search this category", searchPlaceholder: "Search apps…", searchClear: "Clear search",
     noResults: "No apps match your search.", resultCount: n => `${n} ${n === 1 ? "app" : "apps"}`
@@ -97,7 +101,8 @@ for (const app of apps) {
     category: section.title,
     url: isUnpublished ? null : (app.url || "https://github.com/alorak/" + app.repo),
     isUnpublished,
-    isLiveApp: !isUnpublished && Boolean(app.url)
+    isLiveApp: !isUnpublished && !app.desktop && Boolean(app.url),
+    desktop: app.desktop || null
   };
   section.projects.push(project);
   enSections[route].projects[app.repo] = app.en;
@@ -404,7 +409,7 @@ function foldText(text) {
     .replace(/ı/g, "i").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 }
 function searchText(item) {
-  return foldText([item.title, item.description, item.badge, item.repo].join(" "));
+  return foldText([item.title, item.description, item.badge, item.repo, item.desktop ? t("desktopBadge") + " " + item.desktop : ""].join(" "));
 }
 function escapeAttr(text) {
   return String(text).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
@@ -430,6 +435,7 @@ function applySearch() {
 function projectCard(item) {
   return `<button class="project-card" type="button" data-project="${item.key}" data-search="${escapeAttr(searchText(item))}" aria-label="${item.title} — ${t("detailsAria")}">
     <div class="thumb${item.image ? " has-shot" : ""}" style="--thumb-bg:${item.bg}">${cover(item)}
+      ${item.desktop ? `<span class="desktop-badge">${t("desktopBadge")}</span>` : ""}
     </div>
     <div class="project-info">
       <h2>${item.title}</h2>
@@ -529,9 +535,9 @@ function openProject(key) {
       <p>${item.description}</p>
       <div class="dialog-actions">
         ${item.isUnpublished ? `<span class="dialog-note" role="status">${t("comingSoon")}</span>` : `<a class="dialog-link" href="${item.url}" target="_blank" rel="noopener noreferrer">
-          ${item.isLiveApp ? t("openApp") : t("viewGithub")} <span aria-hidden="true">↗</span>
+          ${item.desktop ? t("getDesktop") : item.isLiveApp ? t("openApp") : t("viewGithub")} <span aria-hidden="true">↗</span>
         </a>
-        <span class="dialog-note">${item.isLiveApp ? t("appExternalNote") : t("externalNote")}</span>`}
+        <span class="dialog-note">${item.desktop ? t("desktopNote")(item.desktop) : item.isLiveApp ? t("appExternalNote") : t("externalNote")}</span>`}
       </div>
     </div>`;
   dialog.showModal();
