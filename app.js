@@ -29,6 +29,8 @@ const uiStrings = {
     openApp: "Uygulamayı aç", appExternalNote: "Uygulama yeni sekmede açılır.",
     desktopBadge: "Masaüstü uygulaması", getDesktop: "GitHub'dan indir",
     desktopNote: p => `Web uygulaması değil: ${p} için bilgisayara kurulan masaüstü uygulaması.`,
+    promoBadge: "Yakında", openPromo: "Tanıtım sayfasını aç",
+    promoNote: "Oyun henüz yayınlanmadı. Tanıtım sayfası yeni sekmede açılır.",
     comingSoon: "Bu oyun henüz yayınlanmadı. Bağlantısı hazır olduğunda burada açılabilecek.",
     searchLabel: "Bu kategoride ara", searchPlaceholder: "Uygulama ara…", searchClear: "Aramayı temizle",
     noResults: "Aramana uyan uygulama yok.", resultCount: n => `${n} uygulama`
@@ -51,6 +53,8 @@ const uiStrings = {
     openApp: "Open app", appExternalNote: "The app opens in a new tab.",
     desktopBadge: "Desktop app", getDesktop: "Download from GitHub",
     desktopNote: p => `Not a web app: a desktop app you install on ${p}.`,
+    promoBadge: "Coming soon", openPromo: "Open the info page",
+    promoNote: "The game is not out yet. The info page opens in a new tab.",
     comingSoon: "This game has not been published yet. It will open here once a link is available.",
     searchLabel: "Search this category", searchPlaceholder: "Search apps…", searchClear: "Clear search",
     noResults: "No apps match your search.", resultCount: n => `${n} ${n === 1 ? "app" : "apps"}`
@@ -101,8 +105,9 @@ for (const app of apps) {
     category: section.title,
     url: isUnpublished ? null : (app.url || "https://github.com/alorak/" + app.repo),
     isUnpublished,
-    isLiveApp: !isUnpublished && !app.desktop && Boolean(app.url),
-    desktop: app.desktop || null
+    isLiveApp: !isUnpublished && !app.desktop && !app.promo && Boolean(app.url),
+    desktop: app.desktop || null,
+    promo: Boolean(app.promo)
   };
   section.projects.push(project);
   enSections[route].projects[app.repo] = app.en;
@@ -366,6 +371,13 @@ function graphic(kind) {
         `<circle cx="258" cy="120" r="48" fill="#e8f3f8" stroke="#2f7fa8" stroke-width="10"/>` +
         `<path d="m292 154 40 40" stroke="#2f7fa8" stroke-width="14" stroke-linecap="round"/>`;
       break;
+    case "video":
+      draw = box(70,28,260,164,"#fff",18) + box(86,44,228,132,"#dbe5ff",10) +
+        dot(132,82,16,"#ffc24a") +
+        `<path d="M160 176l64-78 90 78z" fill="#8fa9fb"/><path d="M86 176l66-58 66 58z" fill="#345ce6"/>` +
+        dot(300,168,34,"#ff684a","#fff",8) +
+        `<path d="M290 152v32l26-16z" fill="#fff"/>`;
+      break;
     case "shapes":
       draw = `<polygon points="110,170 160,70 210,170" fill="#5c98d4"/>` +
         box(220,96,74,74,"#ba0918",6) +
@@ -409,7 +421,7 @@ function foldText(text) {
     .replace(/ı/g, "i").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 }
 function searchText(item) {
-  return foldText([item.title, item.description, item.badge, item.repo, item.desktop ? t("desktopBadge") + " " + item.desktop : ""].join(" "));
+  return foldText([item.title, item.description, item.badge, item.repo, item.desktop ? t("desktopBadge") + " " + item.desktop : "", item.promo ? t("promoBadge") : ""].join(" "));
 }
 function escapeAttr(text) {
   return String(text).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
@@ -435,7 +447,7 @@ function applySearch() {
 function projectCard(item) {
   return `<button class="project-card" type="button" data-project="${item.key}" data-search="${escapeAttr(searchText(item))}" aria-label="${item.title} — ${t("detailsAria")}">
     <div class="thumb${item.image ? " has-shot" : ""}" style="--thumb-bg:${item.bg}">${cover(item)}
-      ${item.desktop ? `<span class="desktop-badge">${t("desktopBadge")}</span>` : ""}
+      ${item.desktop ? `<span class="desktop-badge">${t("desktopBadge")}</span>` : item.promo ? `<span class="desktop-badge">${t("promoBadge")}</span>` : ""}
     </div>
     <div class="project-info">
       <h2>${item.title}</h2>
@@ -535,9 +547,9 @@ function openProject(key) {
       <p>${item.description}</p>
       <div class="dialog-actions">
         ${item.isUnpublished ? `<span class="dialog-note" role="status">${t("comingSoon")}</span>` : `<a class="dialog-link" href="${item.url}" target="_blank" rel="noopener noreferrer">
-          ${item.desktop ? t("getDesktop") : item.isLiveApp ? t("openApp") : t("viewGithub")} <span aria-hidden="true">↗</span>
+          ${item.desktop ? t("getDesktop") : item.promo ? t("openPromo") : item.isLiveApp ? t("openApp") : t("viewGithub")} <span aria-hidden="true">↗</span>
         </a>
-        <span class="dialog-note">${item.desktop ? t("desktopNote")(item.desktop) : item.isLiveApp ? t("appExternalNote") : t("externalNote")}</span>`}
+        <span class="dialog-note">${item.desktop ? t("desktopNote")(item.desktop) : item.promo ? t("promoNote") : item.isLiveApp ? t("appExternalNote") : t("externalNote")}</span>`}
       </div>
     </div>`;
   dialog.showModal();

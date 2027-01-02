@@ -6,6 +6,7 @@
 //   repo: github.com/alorak altındaki depo adı
 //   url: canlı uygulama adresi (GitHub Pages ya da özel alan adı); yoksa kart GitHub deposuna gider
 //   unpublished: true ise kart bağlantı yerine "Yakında" notu gösterir
+//   promo: true ise oyun henüz yayınlanmadı; kart "Yakında" etiketi alır ve url tanıtım sayfasına gider
 //   desktop: web uygulaması değilse kurulduğu sistemler (ör. "macOS, Windows, Linux"); kart "Masaüstü uygulaması" etiketi alır, detay GitHub'a gider
 //   image: kart kapağı için uygulamanın ekran görüntüsü (yoksa art çizimi kullanılır)
 //   art: app.js içindeki graphic() çizimlerinden biri; bg: kapak zemini; tag: etiket rengi
@@ -57,6 +58,9 @@ const apps = [
   { category: "oyun", repo: "pangolinrun", image: "./sources/apps/pangolinrun.jpg", url: "https://alorak.github.io/pangolinrun/", art: "ball3d", bg: "#e9f3ff", tag: "#3d74c4",
     tr: ["Pangolin Run 3D","Çizdiğin yapılarla topu hedefte tut, fizik bulmacalarını çöz.","3B FİZİK"],
     en: ["Pangolin Run 3D","Draw structures to keep the ball on target and solve physics puzzles.","3D PHYSICS"] },
+  { category: "oyun", repo: "alchess", promo: true, url: "https://alorak.github.io/kucuksahweb/", image: "./sources/apps/alchess.jpg", art: "blocks", bg: "#2a1436", tag: "#d63a6e",
+    tr: ["Küçük Şah","Taşlarla tanış, yıldız topla, satrancı oyunla öğren.","4,5–7 YAŞ"],
+    en: ["Little King","Meet the pieces, collect stars and learn chess through play.","AGES 4.5–7"] },
   // Araçlar
   { category: "araclar", repo: "exs", url: "https://alorak.github.io/exs/", image: "./sources/apps/exs.jpg", art: "math", bg: "#e9eefe", tag: "#477dd5",
     tr: ["Matematik Editörü","Denklemleri ve bilimsel notlarını düzenle.","ÜRETKENLİK"],
@@ -79,6 +83,9 @@ const apps = [
   { category: "araclar", repo: "alview", desktop: "macOS", image: "./sources/apps/alview.jpg", art: "shapes", bg: "#e8f5ef", tag: "#2b8f6a",
     tr: ["alview","Yıldız ve renkli etiketlerle hızlı, sade resim görüntüleyici.","MASAÜSTÜ"],
     en: ["alview","A fast, simple picture viewer with stars and coloured labels.","DESKTOP"] },
+  { category: "araclar", repo: "alplay", desktop: "macOS", art: "video", bg: "#e8effd", tag: "#2447ca",
+    tr: ["alplay","Neredeyse her formatı açan hızlı, sade video ve müzik oynatıcı.","MASAÜSTÜ"],
+    en: ["alplay","A fast, simple video and music player that plays nearly every format.","DESKTOP"] },
   { category: "araclar", repo: "mhtviewer", url: "https://alorak.github.io/mhtviewer/", image: "./sources/apps/mhtviewer.jpg", art: "pdf", bg: "#e6f7ee", tag: "#2b9a66",
     tr: ["MHT Görüntüleyici","MHT ve MHTML dosyalarını tarayıcıda aç, PDF veya PowerPoint'e çevir.","BELGE"],
     en: ["MHT Viewer","Open MHT and MHTML files in your browser and convert them to PDF or PowerPoint.","DOCUMENTS"] },
